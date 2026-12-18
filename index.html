@@ -247,14 +247,17 @@
 
     function buyItem(item) {
       const payload = JSON.stringify({ action: 'buy', product_id: item.id, name: item.name, price: item.price });
-      const runSend = () => {
-        if (tg?.sendData) tg.sendData(payload);
-      };
-      if (tg?.showConfirm) {
-        tg.showConfirm(`"${item.name}" (${formatSum(item.price)}) sotib olinsinmi?`, ok => { if (ok) runSend(); });
-      } else {
-        runSend();
+      if (tg?.sendData) {
+        tg.sendData(payload);
       }
+    }
+
+    function buyFromBtn(btn) {
+      buyItem({
+        id: Number(btn.dataset.id),
+        name: btn.dataset.name,
+        price: Number(btn.dataset.price)
+      });
     }
 
     function escapeHtml(str) {
@@ -305,7 +308,6 @@
         const imgUrl = resolveImage(p.image);
         const safeName = escapeHtml(p.name);
         const safeDesc = escapeHtml(p.desc || '');
-        const payload = escapeHtml(JSON.stringify({ id: p.id, name: p.name, price: p.price }));
 
         return `
           <div class="card">
@@ -317,7 +319,11 @@
               <div class="badge">${Number(p.sold || 0)} kishi sotib olgan</div>
               <div class="title">${safeName}</div>
               <div class="desc">${safeDesc}</div>
-              <button class="buy-btn" onclick='buyItem(JSON.parse("${payload}"))'>Sotib olish</button>
+              <button class="buy-btn"
+                data-id="${Number(p.id)}"
+                data-name="${safeName}"
+                data-price="${Number(p.price)}"
+                onclick="buyFromBtn(this)">Sotib olish</button>
             </div>
           </div>
         `;
