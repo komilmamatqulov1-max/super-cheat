@@ -7,203 +7,315 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #14110f;
-      --card: #1f1a17;
+      --bg: #0f0d0c;
+      --panel: #191512;
+      --card: #1d1815;
       --text: #f5efe6;
-      --muted: #b5a89a;
-      --accent: #e0a82e;
-      --border: rgba(255, 255, 255, 0.08);
+      --muted: #b8aa99;
+      --gold: #e5a928;
+      --gold-2: #b97d10;
+      --border: rgba(229, 169, 40, 0.16);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding: 14px 14px 76px;
+      padding-bottom: 78px;
     }
+
+    /* Girlyanda */
+    .garland {
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 10px 2px;
+      background: #0b0908;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .bulb {
+      width: 8px; height: 8px; border-radius: 50%;
+      animation: blink 1.6s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 8px #ff4d4d; }
+    .bulb:nth-child(4n+2) { background: #ffd24d; box-shadow: 0 0 8px #ffd24d; animation-delay: .3s; }
+    .bulb:nth-child(4n+3) { background: #4dff88; box-shadow: 0 0 8px #4dff88; animation-delay: .6s; }
+    .bulb:nth-child(4n)   { background: #4da6ff; box-shadow: 0 0 8px #4da6ff; animation-delay: .9s; }
+    @keyframes blink { from { opacity: .45; } to { opacity: 1; } }
+
+    /* Topbar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--card);
+      padding: 10px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .bal-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #241d17;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 6px 10px;
     }
-    .balance {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 15px;
+    .bal-text { font-weight: 700; font-size: 14px; color: var(--text); }
+    .plus-btn {
+      width: 24px; height: 24px; border-radius: 8px; border: none;
+      background: var(--gold); color: #14100c; font-weight: 900; font-size: 16px;
+      cursor: pointer; line-height: 1;
     }
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
+    .user-box { display: flex; align-items: center; gap: 8px; text-align: right; }
+    .user-sub { font-size: 10px; color: var(--muted); }
+    .user-name { font-size: 13px; font-weight: 700; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #14100c; font-weight: 800; display: grid; place-items: center;
     }
+
+    /* 2 ustunli grid */
     .grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
+      padding: 12px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      overflow: hidden;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
     }
-    .title { font-weight: 600; font-size: 15px; }
-    .desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .price { font-weight: 700; color: var(--accent); margin-top: 6px; font-size: 14px; }
-    button.buy {
-      background: var(--accent);
-      color: #14110f;
+    .thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #120f0d;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .price { color: var(--gold); font-weight: 800; font-size: 15px; }
+    .badge {
+      display: inline-block;
+      background: rgba(229, 169, 40, 0.16);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 7px;
+      width: fit-content;
+    }
+    .title { font-weight: 800; font-size: 13px; text-transform: uppercase; }
+    .desc { font-size: 11px; color: var(--muted); line-height: 1.35; flex: 1; }
+    .buy-btn {
+      margin-top: 4px;
+      width: 100%;
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
+      padding: 9px;
+      background: linear-gradient(180deg, #f0b938, var(--gold-2));
+      color: #14100c;
+      font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
-      white-space: nowrap;
     }
-    button.buy:active { transform: scale(0.98); }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+      font-size: 13px;
+    }
+
+    /* Pastki menyu */
     .nav {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: #191512;
+      background: #14110f;
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 2px;
+      z-index: 20;
     }
     .nav button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
-      padding: 6px 10px;
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10px; cursor: pointer; padding: 4px 0;
     }
-    .nav button.active { color: var(--accent); font-weight: 700; }
+    .nav button .ico {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 13px;
+      background: rgba(255,255,255,0.05);
+    }
+    .nav button.active { color: var(--gold); font-weight: 700; }
+    .nav button.active .ico {
+      background: rgba(229, 169, 40, 0.22);
+      border: 1px solid rgba(229, 169, 40, 0.45);
+    }
   </style>
 </head>
 <body>
+  <div class="garland" id="garland"></div>
+
   <div class="topbar">
-    <div>
-      <div id="userName" style="font-weight:700;">Foydalanuvchi</div>
-      <div style="font-size:12px;color:var(--muted);">Balans chatda tekshiriladi</div>
+    <div class="bal-box">
+      <span style="color:var(--gold)">💼</span>
+      <span class="bal-text" id="balText">0 so'm</span>
+      <button class="plus-btn" onclick="openTopup()" title="Balans to'ldirish">+</button>
     </div>
-    <div class="balance" id="balText">Chatda</div>
+    <div class="user-box">
+      <div>
+        <div class="user-sub">Xush kelibsiz</div>
+        <div class="user-name" id="userName">Foydalanuvchi</div>
+      </div>
+      <div class="avatar" id="avatar">N</div>
+    </div>
   </div>
 
-  <div class="hint" id="sectionHint">
-    GitHub Pages statik bo‘lgani uchun aniq balans faqat bot chatida ko‘rinadi. Xarid tugmasini bossangiz, so‘rov botga ketadi.
-  </div>
-
-  <div class="grid" id="list"></div>
+  <div class="grid" id="grid"></div>
 
   <nav class="nav">
-    <button class="active" data-tab="all" onclick="switchTab('all', this)">Barchasi</button>
-    <button data-tab="top" onclick="switchTab('top', this)">Top</button>
-    <button data-tab="free" onclick="switchTab('free', this)">Tekin</button>
-    <button data-tab="history" onclick="switchTab('history', this)">Tarix</button>
+    <button data-tab="history" onclick="setTab('history', this)"><span class="ico">🕒</span>Tarix</button>
+    <button class="active" data-tab="all" onclick="setTab('all', this)"><span class="ico">⭐</span>Barchasi</button>
+    <button data-tab="top" onclick="setTab('top', this)"><span class="ico">👑</span>Top</button>
+    <button data-tab="free" onclick="setTab('free', this)"><span class="ico">🎁</span>Tekin</button>
+    <button data-tab="rating" onclick="setTab('rating', this)"><span class="ico">🏆</span>Reyting</button>
+    <button data-tab="vpn" onclick="setTab('vpn', this)"><span class="ico">🛡️</span>VPN</button>
   </nav>
 
   <script>
     const tg = window.Telegram?.WebApp;
+    const OWNER_ID = 7258610754; // Sizning TG ID
+    const params = new URLSearchParams(location.search);
+
+    let userId = null;
+    let balance = Number(params.get('bal') || 0);
+    let products = [];
+    let currentTab = 'all';
+
+    // Girlyanda chiroqlari
+    const garland = document.getElementById('garland');
+    for (let i = 0; i < 18; i++) {
+      const d = document.createElement('span');
+      d.className = 'bulb';
+      garland.appendChild(d);
+    }
+
     if (tg) {
       tg.ready();
       tg.expand();
       const u = tg.initDataUnsafe?.user;
       if (u) {
-        document.getElementById('userName').textContent = u.first_name || u.username || 'Foydalanuvchi';
+        userId = u.id;
+        const name = u.first_name || u.username || 'Foydalanuvchi';
+        document.getElementById('userName').textContent = name;
+        document.getElementById('avatar').textContent = name.trim()[0].toUpperCase();
       }
     }
 
-    // O'zingizning mahsulotlaringizni shu yerga yozing
-    const PRODUCTS = [
-      { id: 1, name: "VIP Config #1", desc: "Asosiy paket", price: 10000, tag: "top" },
-      { id: 2, name: "Pro Pack", desc: "Kengaytirilgan sozlama", price: 15000, tag: "all" },
-      { id: 3, name: "Test Config", desc: "Bepul sinov fayli", price: 0, tag: "free" }
-    ];
-
-    let currentTab = 'all';
-
     function formatSum(n) {
-      return Number(n).toLocaleString('uz-UZ') + " so'm";
+      return Number(n || 0).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
     }
 
-    function switchTab(tab, btn) {
+    document.getElementById('balText').textContent = formatSum(balance);
+
+    function openTopup() {
+      const payload = JSON.stringify({ action: 'topup_request', user_id: userId, owner_id: OWNER_ID });
+      if (tg?.sendData) {
+        tg.sendData(payload);
+      } else {
+        location.href = `https://t.me/Super_cheats_bot`;
+      }
+    }
+
+    function setTab(tab, btn) {
       currentTab = tab;
       document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       render();
     }
 
+    function buyItem(item) {
+      const payload = JSON.stringify({ action: 'buy', product_id: item.id, name: item.name, price: item.price });
+      const runSend = () => {
+        if (tg?.sendData) tg.sendData(payload);
+      };
+      if (tg?.showConfirm) {
+        tg.showConfirm(`"${item.name}" (${formatSum(item.price)}) sotib olinsinmi?`, ok => { if (ok) runSend(); });
+      } else {
+        runSend();
+      }
+    }
+
     function render() {
-      const list = document.getElementById('list');
-      const hint = document.getElementById('sectionHint');
+      const grid = document.getElementById('grid');
 
       if (currentTab === 'history') {
-        hint.textContent = "Xaridlar tarixi bot chatida saqlanadi.";
-        list.innerHTML = `
-          <div class="card">
-            <div>
-              <div class="title">Buyurtmalar tarixi</div>
-              <div class="desc">Oxirgi xaridlarni ko‘rish uchun botga so‘rov yuboring.</div>
+        grid.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1;">
+            <div class="card-body">
+              <div class="title">Xaridlar tarixi</div>
+              <div class="desc">Barcha xaridlaringiz bot chatiga yuboriladi.</div>
+              <button class="buy-btn" onclick="tg?.sendData?.(JSON.stringify({action:'history'}))">Tarixni botda ochish</button>
             </div>
-            <button class="buy" onclick="requestHistory()">Ko‘rish</button>
           </div>`;
         return;
       }
 
-      hint.textContent = "Xaridni bossangiz, bot balansingizni tekshirib o‘zi yechib oladi.";
-      const items = PRODUCTS.filter(p => {
-        if (currentTab === 'top') return p.tag === 'top';
-        if (currentTab === 'free') return p.price === 0 || p.tag === 'free';
-        return true;
-      });
+      if (currentTab === 'rating') {
+        grid.innerHTML = `<div class="empty">Reyting tez orada yangilanadi.</div>`;
+        return;
+      }
 
-      list.innerHTML = items.map(p => `
+      let list = products.slice();
+      if (currentTab === 'top') list = list.filter(p => p.category === 'top' || (p.sold || 0) >= 1);
+      if (currentTab === 'free') list = list.filter(p => Number(p.price) === 0 || p.category === 'free');
+      if (currentTab === 'vpn') list = list.filter(p => p.category === 'vpn');
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">Hozircha bu bo‘limda mahsulot yo‘q.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
         <div class="card">
-          <div>
-            <div class="title">${p.name}</div>
-            <div class="desc">${p.desc}</div>
-            <div class="price">${p.price === 0 ? 'Tekin' : formatSum(p.price)}</div>
+          <div class="thumb-wrap">
+            <img src="${p.image || ''}" alt="${p.name}" onerror="this.style.display='none'">
           </div>
-          <button class="buy" onclick="buy(${p.id})">Sotib olish</button>
+          <div class="card-body">
+            <div class="price">${Number(p.price) === 0 ? 'Tekin' : formatSum(p.price)}</div>
+            <div class="badge">${p.sold || 0} kishi sotib olgan</div>
+            <div class="title">${p.name}</div>
+            <div class="desc">${p.desc || ''}</div>
+            <button class="buy-btn" onclick='buyItem(${JSON.stringify({id:p.id,name:p.name,price:p.price})})'>Sotib olish</button>
+          </div>
         </div>
       `).join('');
     }
 
-    function buy(productId) {
-      const payload = JSON.stringify({ action: 'buy', product_id: productId });
-      const send = () => {
-        if (tg && typeof tg.sendData === 'function') {
-          tg.sendData(payload);
-        } else {
-          alert("Faqat Telegram ichida ishlaydi: " + payload);
+    async function loadProducts() {
+      try {
+        const res = await fetch('./products.json?v=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) products = data;
         }
-      };
-
-      if (tg && typeof tg.showConfirm === 'function') {
-        tg.showConfirm("Sotib olishni tasdiqlaysizmi?", ok => { if (ok) send(); });
-      } else {
-        send();
-      }
+      } catch (_) {}
+      render();
     }
 
-    function requestHistory() {
-      const payload = JSON.stringify({ action: 'history' });
-      if (tg && typeof tg.sendData === 'function') {
-        tg.sendData(payload);
-      }
-    }
-
-    render();
+    loadProducts();
   </script>
 </body>
 </html>
