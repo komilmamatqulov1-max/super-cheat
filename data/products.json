@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": 1,
+    "name": "TDM CONF B4",
+    "desc": "Wireguard vpn",
+    "price": 1000,
+    "image": "data/images/cheat_1797695965.jpg",
+    "category": "all",
+    "sold": 0
+  }
+]
