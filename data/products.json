@@ -1,5 +1,14 @@
 [
   {
+    "id": 9,
+    "name": "𝙎𝙐𝙋𝙀𝙍 𝘾𝙃𝙀𝘼𝙏𝙎 𝙑100",
+    "desc": "100 bazban arab chit",
+    "price": 10000,
+    "image": "data/images/cheat_1797686310.jpg",
+    "category": "all",
+    "sold": 0
+  },
+  {
     "id": 8,
     "name": "SUPERCHEAT",
     "desc": "Bez ban 100% safe",
