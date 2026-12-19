@@ -1,5 +1,14 @@
 [
   {
+    "id": 8,
+    "name": "SUPERCHEAT",
+    "desc": "Bez ban 100% safe",
+    "price": 20000,
+    "image": "data/images/cheat_1797682905.jpg",
+    "category": "all",
+    "sold": 0
+  },
+  {
     "id": 7,
     "name": "game_patch_4.7.0.21810",
     "desc": "Skin hak va uc vzlom 80% bez ban",
